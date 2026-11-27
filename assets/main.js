@@ -257,6 +257,17 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      // Require Cloudflare Turnstile CAPTCHA token when widget is loaded
+      const captchaError = document.getElementById("captcha-error");
+      if (typeof window.turnstile !== "undefined") {
+        const token = window.turnstile.getResponse();
+        if (!token) {
+          if (captchaError) captchaError.classList.remove("hidden");
+          return;
+        }
+      }
+      if (captchaError) captchaError.classList.add("hidden");
+
       isSubmitting = true;
       const labelEl = submitBtn ? submitBtn.querySelector(".btn-label") : null;
       if (labelEl) labelEl.textContent = "Sending...";
