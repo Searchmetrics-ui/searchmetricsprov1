@@ -240,19 +240,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 12. Contact Form Delivery -> searchmetricspro@gmail.com (via FormSubmit AJAX)
+  // 12. Contact Form Delivery -> searchmetricspro@gmail.com (via FormSubmit AJAX + Honeypot)
   const contactForm = document.getElementById("contact-form");
   const formSuccess = document.getElementById("contact-form-success");
   const submitBtn = document.getElementById("contact-submit-btn");
   if (contactForm && formSuccess) {
+    let isSubmitting = false;
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+
+      const formData = new FormData(contactForm);
+      // Silently drop automated bot submissions that fill the hidden honeypot
+      if (formData.get("_honey")) {
+        contactForm.reset();
+        return;
+      }
+
+      isSubmitting = true;
       const labelEl = submitBtn ? submitBtn.querySelector(".btn-label") : null;
       if (labelEl) labelEl.textContent = "Sending...";
       if (submitBtn) submitBtn.disabled = true;
 
-      const formData = new FormData(contactForm);
-      const payload = Object.fromEntries(formData.entries());
+      const payload = {};
+      formData.forEach((value, key) => {
+        payload[key] = typeof value === "string" ? value.trim() : value;
+      });
       try {
         const res = await fetch("https://formsubmit.co/ajax/searchmetricspro@gmail.com", {
           method: "POST",

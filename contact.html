@@ -161,31 +161,32 @@
             <input type="hidden" name="_subject" value="New AEO & GEO Inquiry — SearchMetricsPro" />
             <input type="hidden" name="_captcha" value="false" />
             <input type="hidden" name="_template" value="table" />
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-navy-900 mb-1.5">First Name *</label>
-                <input type="text" name="first_name" required placeholder="First Name" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition" />
+                <input type="text" name="first_name" required maxlength="80" placeholder="First Name" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-navy-900 mb-1.5">Last Name *</label>
-                <input type="text" name="last_name" required placeholder="Last Name" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition" />
+                <input type="text" name="last_name" required maxlength="80" placeholder="Last Name" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-navy-900 mb-1.5">Email Address *</label>
-                <input type="email" name="email" required placeholder="Email Address" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition" />
+                <input type="email" name="email" required maxlength="120" placeholder="Email Address" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-navy-900 mb-1.5">Phone Number *</label>
-                <input type="text" name="phone" required placeholder="Phone Number" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition" />
+                <input type="tel" name="phone" required maxlength="30" placeholder="Phone Number" class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition" />
               </div>
             </div>
 
             <div>
               <label class="block text-xs font-semibold text-navy-900 mb-1.5">Your Message</label>
-              <textarea name="message" rows="5" placeholder="Tell us about your website and AEO/GEO goals..." class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition"></textarea>
+              <textarea name="message" rows="5" maxlength="2000" placeholder="Tell us about your website and AEO/GEO goals..." class="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition"></textarea>
             </div>
 
             <div class="pt-2 flex flex-wrap items-center gap-4">
@@ -224,6 +225,7 @@
           src="https://maps.google.com/maps?q=San%20Francisco%2C%20CA&t=m&z=12&output=embed&iwloc=near"
           class="w-full h-[380px] border-0"
           loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-popups"
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
       </div>
