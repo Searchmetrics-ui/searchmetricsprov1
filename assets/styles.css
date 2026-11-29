@@ -7,6 +7,10 @@ html, body {
   max-width: 100%;
 }
 
+section, header, footer, main {
+  overflow-x: hidden;
+}
+
 /* Mobile Menu Drawer & Header Responsiveness */
 @media (max-width: 767px) {
   #main-nav .pill-cta {
