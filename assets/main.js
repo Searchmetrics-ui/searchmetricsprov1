@@ -307,4 +307,76 @@ document.addEventListener("DOMContentLoaded", () => {
       }, 1500);
     });
   }
+
+  // 13. Mobile Navigation Hamburger & Slide-Down Drawer (All Pages)
+  const mainNav = document.getElementById("main-nav");
+  const navInner = mainNav ? mainNav.querySelector(".max-w-6xl") : null;
+  if (mainNav && navInner && !document.getElementById("mobile-menu-toggle")) {
+    const currentPath = window.location.pathname.split("/").pop() || "index.html";
+    const navItems = [
+      { label: "Home", href: "index.html" },
+      { label: "About Us", href: "about.html" },
+      { label: "Services", href: "services.html" },
+      { label: "Blog", href: "blog.html" },
+      { label: "Contact Us", href: "contact.html" },
+    ];
+
+    const toggleBtn = document.createElement("button");
+    toggleBtn.id = "mobile-menu-toggle";
+    toggleBtn.type = "button";
+    toggleBtn.className =
+      "md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/15 text-white hover:bg-brand-500 transition";
+    toggleBtn.setAttribute("aria-label", "Toggle navigation menu");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    toggleBtn.innerHTML =
+      '<svg class="menu-icon-open w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' +
+      '<svg class="menu-icon-close hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    navInner.appendChild(toggleBtn);
+
+    const drawer = document.createElement("div");
+    drawer.id = "mobile-menu-drawer";
+    drawer.className = "md:hidden bg-[#0D0F1C]/95 backdrop-blur-xl border-t border-white/10 px-6";
+
+    const list = document.createElement("ul");
+    list.className = "py-4 space-y-1";
+    navItems.forEach((item) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.textContent = item.label;
+      const isActive =
+        currentPath === item.href || (currentPath === "blog-post.html" && item.href === "blog.html");
+      a.className = isActive
+        ? "block py-2.5 px-3 rounded-xl bg-brand-500/20 text-brand-300 font-semibold text-sm"
+        : "block py-2.5 px-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium text-sm transition";
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+
+    const ctaWrap = document.createElement("div");
+    ctaWrap.className = "pb-5 pt-2 border-t border-white/10 space-y-3";
+    const ctaLink = document.createElement("a");
+    ctaLink.href = "contact.html";
+    ctaLink.className =
+      "w-full inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-semibold text-sm py-3 px-5 rounded-full transition";
+    ctaLink.textContent = "Get Started Today →";
+    ctaWrap.appendChild(ctaLink);
+
+    drawer.appendChild(list);
+    drawer.appendChild(ctaWrap);
+    mainNav.appendChild(drawer);
+
+    const iconOpen = toggleBtn.querySelector(".menu-icon-open");
+    const iconClose = toggleBtn.querySelector(".menu-icon-close");
+    const setDrawer = (open) => {
+      drawer.classList.toggle("is-open", open);
+      toggleBtn.setAttribute("aria-expanded", String(open));
+      if (iconOpen && iconClose) {
+        iconOpen.classList.toggle("hidden", open);
+        iconClose.classList.toggle("hidden", !open);
+      }
+    };
+    toggleBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("is-open")));
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
+  }
 });

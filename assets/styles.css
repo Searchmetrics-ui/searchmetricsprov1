@@ -1,9 +1,27 @@
-body {
+html, body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   background-color: #F4F5F9;
   color: #111322;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Mobile Menu Drawer & Header Responsiveness */
+@media (max-width: 767px) {
+  #main-nav .pill-cta {
+    display: none;
+  }
+}
+#mobile-menu-drawer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+#mobile-menu-drawer.is-open {
+  max-height: 460px;
+  opacity: 1;
 }
 
 /* Fancy 7px Custom Scrollbar */
