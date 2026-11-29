@@ -1,10 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 0. Self-Referencing Canonical Tag
+  // 0. Self-Referencing Canonical Tag (Clean Extensionless URLs)
   const canonicalEl = document.getElementById("canonical-link") || document.querySelector('link[rel="canonical"]');
   if (canonicalEl && window.location.origin && window.location.origin !== "null") {
-    const isBlogPost = window.location.pathname.endsWith("blog-post.html");
+    let cleanPath = window.location.pathname.replace(/\.html$/i, "");
+    if (cleanPath === "/index") cleanPath = "/";
+    const isBlogPost = cleanPath === "/blog-post";
     const slugQuery = isBlogPost ? window.location.search : "";
-    canonicalEl.setAttribute("href", window.location.origin + window.location.pathname + slugQuery);
+    canonicalEl.setAttribute("href", window.location.origin + cleanPath + slugQuery);
   }
 
   // 1. Lenis Smooth Scroll
@@ -303,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (submitBtn) submitBtn.disabled = false;
 
       setTimeout(() => {
-        window.location.href = "thank-you.html";
+        window.location.href = "/thank-you";
       }, 1500);
     });
   }
@@ -312,13 +314,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("main-nav");
   const navInner = mainNav ? mainNav.querySelector(".max-w-6xl") : null;
   if (mainNav && navInner && !document.getElementById("mobile-menu-toggle")) {
-    const currentPath = window.location.pathname.split("/").pop() || "";
+    const currentPath = window.location.pathname.replace(/\.html$/i, "") || "/";
     const navItems = [
       { label: "Home", href: "/" },
-      { label: "About Us", href: "about.html" },
-      { label: "Services", href: "services.html" },
-      { label: "Blog", href: "blog.html" },
-      { label: "Contact Us", href: "contact.html" },
+      { label: "About Us", href: "/about" },
+      { label: "Services", href: "/services" },
+      { label: "Blog", href: "/blog" },
+      { label: "Contact Us", href: "/contact" },
     ];
 
     const toggleBtn = document.createElement("button");
@@ -345,9 +347,9 @@ document.addEventListener("DOMContentLoaded", () => {
       a.href = item.href;
       a.textContent = item.label;
       const isActive =
-        (item.href === "/" && (currentPath === "" || currentPath === "index.html")) ||
+        (item.href === "/" && (currentPath === "/" || currentPath === "/index")) ||
         currentPath === item.href ||
-        (currentPath === "blog-post.html" && item.href === "blog.html");
+        (currentPath === "/blog-post" && item.href === "/blog");
       a.className = isActive
         ? "block py-2.5 px-3 rounded-xl bg-brand-500/20 text-brand-300 font-semibold text-sm"
         : "block py-2.5 px-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium text-sm transition";
@@ -358,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ctaWrap = document.createElement("div");
     ctaWrap.className = "pb-5 pt-2 border-t border-white/10 space-y-3";
     const ctaLink = document.createElement("a");
-    ctaLink.href = "contact.html";
+    ctaLink.href = "/contact";
     ctaLink.className =
       "w-full inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-semibold text-sm py-3 px-5 rounded-full transition";
     ctaLink.textContent = "Get Started Today →";
@@ -381,4 +383,18 @@ document.addEventListener("DOMContentLoaded", () => {
     toggleBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("is-open")));
     drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
   }
+
+  // 14. Source Inspection Deterrents (disable context menu, View Source & DevTools shortcuts)
+  document.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.addEventListener("keydown", (e) => {
+    const key = (e.key || "").toUpperCase();
+    if (
+      key === "F12" ||
+      (e.ctrlKey && e.shiftKey && (key === "I" || key === "J" || key === "C")) ||
+      (e.ctrlKey && (key === "U" || key === "S")) ||
+      (e.metaKey && e.altKey && (key === "I" || key === "J" || key === "C"))
+    ) {
+      e.preventDefault();
+    }
+  });
 });

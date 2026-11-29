@@ -11,7 +11,7 @@
   </script>
   <title>Blog Post | SearchMetricsPro AEO &amp; GEO Agency</title>
   <meta name="description" id="meta-description" content="Read expert AEO &amp; GEO guides, AI citation strategies, and generative search insights from SearchMetricsPro." />
-  <link rel="canonical" id="canonical-link" href="https://www.searchmetricspro.in/blog-post.html" />
+  <link rel="canonical" id="canonical-link" href="https://www.searchmetricspro.in/blog-post" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,13 +80,13 @@
 
           <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
             <li><a href="/" class="hover:text-white transition">Home</a></li>
-            <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
-            <li><a href="services.html" class="hover:text-white transition">Services</a></li>
-            <li><a href="blog.html" class="text-white font-semibold">Blog</a></li>
-            <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+            <li><a href="/about" class="hover:text-white transition">About Us</a></li>
+            <li><a href="/services" class="hover:text-white transition">Services</a></li>
+            <li><a href="/blog" class="text-white font-semibold">Blog</a></li>
+            <li><a href="/contact" class="hover:text-white transition">Contact Us</a></li>
           </ul>
 
-          <a href="contact.html" class="pill-cta magnetic-item">
+          <a href="/contact" class="pill-cta magnetic-item">
             <span class="btn-bg-ripple"></span>
             <span class="btn-label">Get Started Today</span>
             <span class="arrow-circle">
@@ -109,7 +109,7 @@
           </li>
           <li class="inline-flex items-center gap-2">
             <svg class="w-4 h-4 text-brand-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-            <a id="post-category" href="blog.html" class="hover:text-brand-300 transition">AEO Strategy</a>
+            <a id="post-category" href="/blog" class="hover:text-brand-300 transition">AEO Strategy</a>
           </li>
         </ul>
       </div>
@@ -226,21 +226,21 @@
           <h4 class="text-xs font-bold uppercase tracking-wider text-white">Quick Links</h4>
           <ul class="space-y-2.5 text-xs text-slate-400">
             <li><a href="/" class="hover:text-white transition">Home</a></li>
-            <li><a href="about.html" class="hover:text-white transition">About Us</a></li>
-            <li><a href="services.html" class="hover:text-white transition">Services</a></li>
-            <li><a href="blog.html" class="hover:text-white transition">Blog</a></li>
-            <li><a href="contact.html" class="hover:text-white transition">Contact Us</a></li>
+            <li><a href="/about" class="hover:text-white transition">About Us</a></li>
+            <li><a href="/services" class="hover:text-white transition">Services</a></li>
+            <li><a href="/blog" class="hover:text-white transition">Blog</a></li>
+            <li><a href="/contact" class="hover:text-white transition">Contact Us</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-3 space-y-4">
           <h4 class="text-xs font-bold uppercase tracking-wider text-white">Our Services</h4>
           <ul class="space-y-2.5 text-xs text-slate-400">
-            <li><a href="services.html" class="hover:text-white transition">Answer Engine Optimization</a></li>
-            <li><a href="services.html" class="hover:text-white transition">Generative Engine Strategy</a></li>
-            <li><a href="services.html" class="hover:text-white transition">AI Citation Analytics</a></li>
-            <li><a href="services.html" class="hover:text-white transition">Entity &amp; Schema Markup</a></li>
-            <li><a href="services.html" class="hover:text-white transition">Digital PR Co-Citations</a></li>
+            <li><a href="/services" class="hover:text-white transition">Answer Engine Optimization</a></li>
+            <li><a href="/services" class="hover:text-white transition">Generative Engine Strategy</a></li>
+            <li><a href="/services" class="hover:text-white transition">AI Citation Analytics</a></li>
+            <li><a href="/services" class="hover:text-white transition">Entity &amp; Schema Markup</a></li>
+            <li><a href="/services" class="hover:text-white transition">Digital PR Co-Citations</a></li>
           </ul>
         </div>
 
@@ -325,7 +325,7 @@
       tagsEl.textContent = "";
       post.tags.forEach((t) => {
         const a = document.createElement("a");
-        a.href = "blog.html";
+        a.href = "/blog";
         a.className = "bg-brand-500 hover:bg-navy-900 text-white text-xs font-semibold px-4 py-1.5 rounded-full transition";
         a.textContent = t;
         tagsEl.appendChild(a);
@@ -348,6 +348,6 @@
       }
     })();
   </script>
-  <script src="assets/main.js?v=5"></script>
+  <script src="assets/main.js?v=6"></script>
 </body>
 </html>
