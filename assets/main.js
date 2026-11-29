@@ -312,9 +312,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const mainNav = document.getElementById("main-nav");
   const navInner = mainNav ? mainNav.querySelector(".max-w-6xl") : null;
   if (mainNav && navInner && !document.getElementById("mobile-menu-toggle")) {
-    const currentPath = window.location.pathname.split("/").pop() || "index.html";
+    const currentPath = window.location.pathname.split("/").pop() || "";
     const navItems = [
-      { label: "Home", href: "index.html" },
+      { label: "Home", href: "/" },
       { label: "About Us", href: "about.html" },
       { label: "Services", href: "services.html" },
       { label: "Blog", href: "blog.html" },
@@ -345,7 +345,9 @@ document.addEventListener("DOMContentLoaded", () => {
       a.href = item.href;
       a.textContent = item.label;
       const isActive =
-        currentPath === item.href || (currentPath === "blog-post.html" && item.href === "blog.html");
+        (item.href === "/" && (currentPath === "" || currentPath === "index.html")) ||
+        currentPath === item.href ||
+        (currentPath === "blog-post.html" && item.href === "blog.html");
       a.className = isActive
         ? "block py-2.5 px-3 rounded-xl bg-brand-500/20 text-brand-300 font-semibold text-sm"
         : "block py-2.5 px-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium text-sm transition";
