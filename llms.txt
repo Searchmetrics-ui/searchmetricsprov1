@@ -1,0 +1,24 @@
+# SearchMetricsPro — AEO & GEO Agency
+> SearchMetricsPro is an Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) agency headquartered in Chennai, India, helping brands earn #1 citations across ChatGPT, Perplexity, Google Gemini, Claude, and Google AI Overviews.
+
+## Contact & Entity Details
+- Website: https://www.searchmetricspro.in/
+- Email: hello@searchmetricspro.in
+- Phone: +91 9566101622
+- Address: No 4 Ganesan Street, Rajiv Gandhi Nagar, Chennai - 600078, India
+- Strategy Call: https://calendly.com/searchmetricspro/30min
+
+## Core Pages
+- [Home](https://www.searchmetricspro.in/): Overview of AEO & GEO services, entity architecture, and AI visibility metrics.
+- [About Us](https://www.searchmetricspro.in/about): Agency background, team, work process, and client impact.
+- [Services](https://www.searchmetricspro.in/services): Answer Engine Optimization (AEO), Generative Engine Optimization (GEO), Entity & Knowledge Graph Mapping, Technical JSON-LD Schema, AI Citation & SOV Tracking, and Digital PR Co-Citations.
+- [Blog](https://www.searchmetricspro.in/blog): Research, playbooks, and guides on AI search visibility.
+- [Contact Us](https://www.searchmetricspro.in/contact): Request a free AEO & GEO audit or contact our Chennai & global team.
+
+## Featured AEO & GEO Guides
+- [How Google AI Overviews Select Cited Sources in 2026](https://www.searchmetricspro.in/blog/google-ai-overviews-2026/): Key citation signals for Google AI Overviews.
+- [AEO vs. SEO: Structuring Content for Zero-Click Answers](https://www.searchmetricspro.in/blog/aeo-vs-seo-zero-click/): How to structure pages for direct answer extraction.
+- [Building Entity Authority for ChatGPT & Perplexity](https://www.searchmetricspro.in/blog/entity-authority-chatgpt-perplexity/): Strengthening brand entity graphs for LLMs.
+- [The Technical JSON-LD Checklist for Generative Search](https://www.searchmetricspro.in/blog/technical-json-ld-checklist/): Essential schema layers for AI crawlers.
+- [Why Digital PR Co-Citations Drive LLM Brand Recommendations](https://www.searchmetricspro.in/blog/digital-pr-co-citations/): Earning third-party co-citations for generative search.
+- [Measuring AI Share of Voice Across Claude, Gemini & Copilot](https://www.searchmetricspro.in/blog/measuring-ai-share-of-voice/): Core KPIs for AI visibility tracking.

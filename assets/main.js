@@ -361,7 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const isActive =
         (item.href === "/" && (currentPath === "/" || currentPath === "/index")) ||
         currentPath === item.href ||
-        (currentPath === "/blog-post" && item.href === "/blog");
+        ((currentPath === "/blog-post" || currentPath.startsWith("/blog/")) && item.href === "/blog");
       a.className = isActive
         ? "block py-2.5 px-3 rounded-xl bg-brand-500/20 text-brand-300 font-semibold text-sm"
         : "block py-2.5 px-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-white font-medium text-sm transition";
