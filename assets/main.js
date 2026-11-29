@@ -242,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 12. Contact Form Delivery -> searchmetricspro@gmail.com (via FormSubmit AJAX + Honeypot)
+  // 12. Contact Form Delivery -> Web3Forms API (searchmetricspro@gmail.com)
   const contactForm = document.getElementById("contact-form");
   const formSuccess = document.getElementById("contact-form-success");
   const submitBtn = document.getElementById("contact-submit-btn");
@@ -253,8 +253,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isSubmitting) return;
 
       const formData = new FormData(contactForm);
-      // Silently drop automated bot submissions that fill the hidden honeypot
-      if (formData.get("_honey")) {
+      // Silently drop automated bot submissions that check the hidden botcheck field
+      if (formData.get("botcheck")) {
         contactForm.reset();
         return;
       }
@@ -277,10 +277,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const payload = {};
       formData.forEach((value, key) => {
-        payload[key] = typeof value === "string" ? value.trim() : value;
+        if (key !== "botcheck" && key !== "cf-turnstile-response") {
+          payload[key] = typeof value === "string" ? value.trim() : value;
+        }
       });
+      if (payload.first_name || payload.last_name) {
+        payload.name = [payload.first_name, payload.last_name].filter(Boolean).join(" ");
+      }
+
       try {
-        const res = await fetch("https://formsubmit.co/ajax/searchmetricspro@gmail.com", {
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -288,25 +294,31 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           body: JSON.stringify(payload),
         });
-        const data = await res.json().catch(() => ({}));
-        if (data && data.success === "false") {
-          console.warn("FormSubmit notice:", data.message);
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || "Submission failed");
         }
-      } catch (_err) {
-        // Proceed with confirmation & redirect even if offline/blocked locally
+
+        formSuccess.textContent = "Thank you, your inquiry has been submitted.";
+        formSuccess.classList.remove("hidden", "text-rose-600");
+        formSuccess.classList.add("text-emerald-600");
+        contactForm.reset();
+        if (typeof window.turnstile !== "undefined") {
+          window.turnstile.reset();
+        }
+
+        setTimeout(() => {
+          window.location.href = "/thank-you";
+        }, 1500);
+      } catch (err) {
+        formSuccess.textContent = err.message || "Unable to send inquiry. Please try again.";
+        formSuccess.classList.remove("hidden", "text-emerald-600");
+        formSuccess.classList.add("text-rose-600");
+        isSubmitting = false;
+      } finally {
+        if (labelEl) labelEl.textContent = "Send Message";
+        if (submitBtn) submitBtn.disabled = false;
       }
-
-      formSuccess.textContent = "Thank you, your inquiry has been submitted.";
-      formSuccess.classList.remove("hidden", "text-rose-600");
-      formSuccess.classList.add("text-emerald-600");
-      contactForm.reset();
-
-      if (labelEl) labelEl.textContent = "Send Message";
-      if (submitBtn) submitBtn.disabled = false;
-
-      setTimeout(() => {
-        window.location.href = "/thank-you";
-      }, 1500);
     });
   }
 
